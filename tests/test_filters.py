@@ -3,8 +3,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from streamlit.testing.v1 import AppTest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 from audio_filters import FILTERS, apply_filter  # noqa: E402
 
 RATE = 16000
@@ -34,3 +36,10 @@ def test_keeps_and_removes_the_right_frequencies(name, kept, removed):
 def test_cutoff_above_nyquist_is_rejected():
     with pytest.raises(ValueError):
         apply_filter(np.zeros(1000), 6000, "lowpass", (4000,))
+
+
+@pytest.mark.parametrize("name", FILTERS)
+def test_app_runs_with_every_filter(name):
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    app.radio[0].set_value(name).run()
+    assert not app.exception

@@ -2,8 +2,10 @@
 
 ![tests](https://github.com/MrMazen101/audio-filters/actions/workflows/tests.yml/badge.svg)
 
-Applies five classic digital filters to a recording, saves each result as a WAV file, and plots the
-frequency spectrum before and after.
+Applies five classic digital filters to a recording and compares the frequencies before and after. Use the app
+to try them and listen, or the command line to save every result as a WAV file.
+
+![Trying each filter in the app](docs/demo.gif)
 
 ![Spectrum of a test signal after each filter](docs/spectra.png)
 
@@ -21,11 +23,12 @@ The test signal has tones at 50, 200, 1500 and 5000 Hz. Each filter removes the 
 
 ```bash
 pip install -r requirements.txt
-python audio_filters.py recording.wav
-python audio_filters.py --demo     # no recording needed
+streamlit run app.py                    # the app
+python audio_filters.py recording.wav   # every filter at once
+python audio_filters.py --demo          # no recording needed
 ```
 
-Results are saved in `output/`. To change the cutoffs, edit `FILTERS` in `audio_filters.py`.
+The command line results are saved in `output/`. To change the cutoffs, edit `FILTERS` in `audio_filters.py`.
 
 ## How it works
 
